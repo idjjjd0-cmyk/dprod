@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://idjjjd0-cmyk.github.io/studio/sitemap.xml
+Sitemap: https://idjjjd0-cmyk.github.io/daniel-prod/sitemap.xml
