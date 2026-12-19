@@ -1274,10 +1274,12 @@ function openThanks(url) {
   if (sheet.open) { lastFolder = null; sheet.close(); }
   $('#thanksGo').href = url; $('#thanks').hidden = false; $('#thanksGo').focus();
 }
-/* все ссылки в Telegram (кнопки аудита, контакты, кейсы) ведут через это окно */
+/* ссылки на мой Telegram (кнопки аудита, контакты) ведут через это окно;
+   ссылки на ботов из кейсов (демо) открываются как есть — это не заявка */
+const MY_TG = new RegExp('t\\.me/' + BRAND.tg + '(?:[/?#]|$)', 'i');
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href*="t.me/"]');
-  if (!a || a.id === 'thanksGo') return;
+  if (!a || a.id === 'thanksGo' || !MY_TG.test(a.href)) return;
   e.preventDefault();
   const text = /аудит/i.test(a.textContent) ? 'Здравствуйте! Хочу бесплатный аудит' : 'Здравствуйте! Хочу обсудить проект';
   openThanks('https://t.me/' + BRAND.tg + '?text=' + encodeURIComponent(text));
